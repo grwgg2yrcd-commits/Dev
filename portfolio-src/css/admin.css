@@ -1,0 +1,45 @@
+:root{--ink:#14151a;--accent:#8a2d3b;--paper:#f4f2ee;--line:#dcd8d0;--soft:#5c616b}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 Inter,sans-serif}
+[hidden]{display:none!important}
+h1,.stat b{font-family:"Archivo Black",sans-serif;font-weight:400;text-transform:uppercase}
+h1{margin:0;font-size:1.4rem}h2{font-size:1rem;margin:28px 0 8px}
+input,textarea{font:inherit;width:100%;box-sizing:border-box;padding:11px 12px;border:1px solid #b9b5ad;border-radius:6px;background:#fff}
+input[type=checkbox]{width:auto}label{display:block;margin:12px 0;font-weight:600}
+button{font:600 .9rem Inter,sans-serif;min-height:44px;padding:0 16px;margin:4px 8px 4px 0;border:1px solid var(--ink);border-radius:6px;background:none;color:inherit;cursor:pointer}
+button.main{background:var(--accent);border-color:var(--accent);color:#fff}
+#login{max-width:340px;margin:18vh auto;padding:0 20px}
+main{max-width:960px;margin:auto;padding:24px 18px 110px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px}
+#tabs{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:var(--ink);padding:4px 0 env(safe-area-inset-bottom);overflow-x:auto}
+#tabs button{flex:1;margin:0;padding:6px 8px;border:0;border-top:3px solid transparent;border-radius:0;color:#a9adb6;font-size:.7rem;white-space:nowrap}
+#tabs button[aria-current=true]{color:#fff;border-top-color:#d95570}
+#tabs svg{display:block;margin:2px auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7}
+.chip{border:0;border-bottom:3px solid transparent;border-radius:0}.chip[aria-pressed=true]{border-bottom-color:var(--accent)}
+.row{padding:16px 0;border-top:1px solid var(--line)}
+.row img.thumb{float:right;width:88px;height:64px;object-fit:cover;border-radius:4px;margin-left:12px}
+.row p{margin:4px 0;white-space:pre-line;overflow-wrap:anywhere}.row small{color:var(--soft)}
+.stats{display:flex;gap:16px;margin-top:20px}.stat{flex:1;border-top:3px solid var(--ink);padding-top:10px;color:var(--soft)}.stat b{display:block;font-size:2.2rem;color:var(--ink)}
+.preview{display:block;max-width:100%;max-height:220px;margin:8px 0;border-radius:6px}
+details{border-left:2px solid var(--line);padding-left:12px;margin:8px 0}summary{cursor:pointer;font-weight:600;padding:8px 0}
+#status{position:fixed;z-index:9;left:12px;right:12px;bottom:84px;max-width:420px;margin:auto;padding:12px 16px;border-radius:8px;background:var(--ink);color:#fff;text-align:center}
+#status:empty{display:none}
+@media (min-width:900px){
+#tabs{top:0;right:auto;width:220px;flex-direction:column;justify-content:flex-start;padding:24px 10px}
+#tabs button{flex:none;display:flex;gap:12px;align-items:center;font-size:.9rem;padding:0 12px;border-top:0;border-left:3px solid transparent}
+#tabs button[aria-current=true]{border-left-color:#d95570;background:#262832}
+#tabs svg{margin:0}main{margin-left:220px;padding:32px 40px}#status{bottom:20px}
+}
+.stats{flex-wrap:wrap}.stats .stat{min-width:130px}
+.chart{display:flex;align-items:flex-end;gap:2px;height:140px;border-bottom:1px solid var(--ink)}
+.chart button{flex:1;min-width:0;min-height:3px;margin:0;padding:0;border:0;border-radius:2px 2px 0 0;background:var(--accent)}
+.bar{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:3px solid transparent;border-image:linear-gradient(90deg,var(--accent) var(--w),var(--line) 0) 1;overflow-wrap:anywhere}
+#tabs button{min-width:0}@media (max-width:899px){#tabs button{padding:6px 1px;font-size:.62rem}}
+.editor{width:min(560px,100% - 20px);max-height:94dvh;box-sizing:border-box;padding:18px;border:0;border-radius:10px;background:var(--paper)}
+.editor::backdrop{background:#000b}.editor h2{margin:0 0 6px}
+.editor canvas{display:block;max-width:100%;max-height:36dvh;margin:8px auto;cursor:grab;touch-action:none}
+.views{display:flex;gap:12px;align-items:flex-end;margin:12px 0}.views figure{margin:0;flex:1;text-align:center;font-size:.8rem}
+.views img{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:4px}.views figure+figure{flex:.5}.views figure+figure img{aspect-ratio:4/5}
+.media{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:18px;margin-top:16px}
+.media figure{margin:0}.media img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px;background:#e5e2dc}
+.media figcaption{font-size:.8rem;color:var(--soft)}.media button{width:100%;min-height:40px;margin:4px 0 0}
+@media (max-width:899px){#tabs button{min-width:52px}}

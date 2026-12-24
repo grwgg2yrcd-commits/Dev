@@ -1,0 +1,252 @@
+/* ==========================================================
+   MODULE 5 — MON EXPÉRIENCE
+   Grand titre, photo détourée en duotone qui passe devant le titre,
+   compteur d'années dans un cadre de sélection, parcours.
+   Tout le contenu vient de MLT_DATA.experience (modifiable en admin).
+   ========================================================== */
+
+.experience {
+  --fs3: clamp(2.2rem, calc((min(100vw, 1560px) - 2 * var(--gutter)) * 0.07), 6.4rem);
+  --cw: calc(min(100vw, 1560px) - 2 * var(--gutter));
+  --rule: rgba(42, 46, 53, 0.14);
+  position: relative;
+  min-height: min(900px, 100svh);
+  background: var(--paper-2);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.experience__inner {
+  position: relative;
+  z-index: 2;
+  max-width: 1560px;
+  min-height: inherit;
+  margin-inline: auto;
+  padding: clamp(84px, 14svh, 150px) var(--gutter) clamp(48px, 8svh, 90px);
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  grid-template-rows: auto 1fr;
+  column-gap: 0;
+}
+
+/* ---------- Titre (derrière la photo) ---------- */
+.exp-title {
+  grid-column: 2 / -1;
+  grid-row: 1;
+  position: relative;
+  z-index: 1;
+  font-size: var(--fs3);
+}
+.exp-title .t-mask { display: block; width: max-content; }
+
+/* ---------- Colonne de gauche : texte + parcours ---------- */
+.exp-left {
+  position: relative;
+  z-index: 2;
+  grid-column: 1 / 6;
+  grid-row: 2;
+  align-self: start;
+  margin-top: clamp(18px, 3svh, 34px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 5svh, 54px);
+}
+.exp-lead {
+  max-width: 25em;
+  font-size: clamp(1.04rem, 0.6vw + 0.86rem, 1.4rem);
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+
+.exp-roles {
+  position: relative;
+  width: min(100%, 36rem);
+  padding: 0 0 0 clamp(24px, 2.2vw, 34px);
+  border-left: 1px solid var(--rule);
+}
+.exp-role {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  column-gap: 18px;
+  align-items: start;
+  position: relative;
+}
+.exp-role::before {
+  content: "";
+  position: absolute;
+  left: calc(clamp(24px, 2.2vw, 34px) * -1 - 5px);
+  top: 18px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--paper-2);
+}
+.exp-role + .exp-role { margin-top: clamp(22px, 3.2svh, 34px); }
+.exp-role__logo {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border: 1px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+.exp-role__logo img { width: 100%; height: 100%; object-fit: cover; }
+.exp-role__title {
+  font-size: clamp(0.9rem, 0.18vw + 0.86rem, 1.02rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.025em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.exp-role__meta {
+  margin-top: 6px;
+  font-size: 0.88rem;
+  line-height: 1.45;
+  color: var(--ink-soft);
+}
+.exp-role__desc {
+  margin-top: 10px;
+  max-width: 31em;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+/* ---------- Compteur ---------- */
+.exp-right {
+  position: relative;
+  z-index: 2;
+  grid-column: 9 / 13;
+  grid-row: 2;
+  align-self: start;
+  justify-self: start;
+  margin-top: clamp(30px, 6svh, 72px);
+  width: min(100%, 22rem);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: clamp(26px, 4.4svh, 46px);
+}
+.exp-counter {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  padding: clamp(22px, 3vw, 38px) clamp(22px, 2.8vw, 36px);
+  border: 1px solid var(--rule);
+  background: rgba(250, 249, 246, 0.72);
+  backdrop-filter: blur(10px);
+  text-align: center;
+}
+.exp-counter i {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  background: #c9c6c0;
+  border-radius: 1.5px;
+}
+.exp-counter i:nth-of-type(1) { top: -5px; left: -5px; }
+.exp-counter i:nth-of-type(2) { top: -5px; right: -5px; }
+.exp-counter i:nth-of-type(3) { bottom: -5px; left: -5px; }
+.exp-counter i:nth-of-type(4) { bottom: -5px; right: -5px; }
+
+.exp-counter__value {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6.4vw, 6.4rem);
+  line-height: 0.95;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.exp-plus { color: var(--accent-glow); opacity: 0.85; }
+.exp-counter__label {
+  margin-top: 6px;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.4vw, 3.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+/* ---------- Photo ---------- */
+.exp-photo {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: calc(max(var(--gutter), (100vw - 1560px) / 2 + var(--gutter)) + var(--cw) * 0.47);
+  height: min(calc(100svh - clamp(84px, 14svh, 150px) - var(--fs3) * 0.55), 760px);
+  aspect-ratio: 600 / 1017;
+  margin: 0;
+  translate: 0 var(--py, 0px);
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.95)) drop-shadow(0 0 9px rgba(236, 170, 180, 0.55));
+}
+.exp-photo[hidden] { display: none; }
+.exp-photo .photo__img img { filter: url(#duo); }
+
+/* ==========================================================
+   ENTRÉE
+   ========================================================== */
+.js .experience:not(.is-in) .t-text { transform: translate3d(0, 112%, 0) rotate(4deg); }
+.js .experience:not(.is-in) .exp-lead { opacity: 0; filter: blur(9px); transform: translateY(10px); }
+.js .experience:not(.is-in) .exp-roles { opacity: 0; transform: translate3d(0, 22px, 0); }
+.js .experience:not(.is-in) .exp-counter { opacity: 0; }
+.js .experience:not(.is-in) .exp-counter i { transform: scale(0); }
+.js .experience:not(.is-in) .photo__ink { -webkit-mask-position: 0 0, 0 0%; mask-position: 0 0, 0 0%; }
+.js .experience:not(.is-in) .photo__img { -webkit-mask-position: 0 0%; mask-position: 0 0%; filter: blur(14px); }
+
+.experience.is-in .t-text { transition: transform 1.25s var(--ease-out); }
+.experience.is-in .exp-lead { transition: opacity 1s ease 0.45s, filter 1.1s ease 0.45s, transform 1.1s var(--ease-out) 0.45s; }
+.experience.is-in .exp-roles { transition: opacity 0.9s ease 0.8s, transform 1s var(--ease-out) 0.8s; }
+.experience.is-in .exp-counter { transition: opacity 0.7s ease 1s; }
+.experience.is-in .exp-counter i { transition: transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) 1.2s; }
+
+.experience.is-in .photo__ink { animation: ink-wipe 1.15s var(--ease-io) 0.45s both, ink-out 0.6s ease 1.85s forwards; }
+.experience.is-in .photo__img { animation: img-wipe 1.25s var(--ease-io) 0.8s both, img-focus 1.7s ease 0.8s both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .experience:not(.is-in) * { transition: none !important; animation: none !important; }
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+@media (max-width: 860px) {
+  .experience { --fs3: calc((100vw - 2 * var(--gutter)) * 0.098); min-height: 0; }
+  .experience__inner {
+    min-height: 0;
+    padding-top: clamp(64px, 10svh, 96px);
+    padding-bottom: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  .exp-title { margin-left: 0; }
+  .exp-left { margin-top: clamp(20px, 3svh, 30px); gap: clamp(28px, 5svh, 44px); }
+  .exp-lead { max-width: 30em; }
+  .exp-roles { width: 100%; max-width: none; }
+  .exp-right {
+    margin-top: clamp(34px, 6svh, 56px);
+    align-self: stretch;
+    width: auto;
+    justify-self: auto;
+    order: 3;
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .exp-left { order: 2; }
+  .exp-photo {
+    position: relative;
+    left: auto;
+    align-self: center;
+    height: min(118vw, 62svh, 560px);
+    margin-top: clamp(34px, 6svh, 56px);
+  }
+  .experience { padding-bottom: 0; }
+  .experience > .exp-photo { display: block; margin-inline: auto; }
+}

@@ -1,0 +1,66 @@
+/* ==========================================================
+   MODULE 4 — MES EXPERTISES
+   Titre sur deux lignes, index éditorial des trois domaines,
+   panneau de détail (image, description, prestations, actions).
+   Le développement web est mis en avant comme spécialité principale.
+   ========================================================== */
+
+.expertise {
+  --fs2: clamp(2rem, calc((min(100vw, 1560px) - 2 * var(--gutter)) * 0.056), 5rem);
+  --rule: rgba(42, 46, 53, 0.14);
+  position: relative;
+  background: var(--paper);
+  overflow: hidden;
+}
+
+.expertise__inner {
+  max-width: 1560px;
+  margin-inline: auto;
+  padding: clamp(84px, 14svh, 150px) var(--gutter) clamp(84px, 14svh, 150px);
+}
+
+/* ---------- En-tête ---------- */
+.xhead .sec-title { display: block; }
+.xhead .t-line { display: flex; white-space: nowrap; }
+.xhead .t-line--2 { margin-left: 33.4%; }
+.xhead__lead {
+  margin: calc(var(--fs2) * -0.94 + clamp(14px, 2.4svh, 26px)) 0 0 0;
+  max-width: 28em;
+  width: 28%;
+  min-width: 15em;
+}
+
+/* ---------- Liste (index + panneau) ---------- */
+.xlist {
+  position: relative;
+  margin-top: clamp(52px, 9svh, 104px);
+  display: grid;
+  grid-template-columns: 5fr 7fr;
+  grid-template-rows: auto auto auto 1fr;
+  column-gap: clamp(40px, 7vw, 110px);
+}
+
+/* Entrée de la section */
+.js .expertise:not(.is-in) .t-text { transform: translate3d(0, 112%, 0) rotate(4deg); }
+.js .expertise:not(.is-in) .xhead__lead { opacity: 0; filter: blur(9px); transform: translateY(10px); }
+.js .expertise:not(.is-in) .xitem__btn { opacity: 0; transform: translate3d(0, 18px, 0); }
+.expertise.is-in .t-text { transition: transform 1.25s var(--ease-out); }
+.expertise.is-in .t-line--2 .t-text { transition-delay: 0.14s; }
+.expertise.is-in .xhead__lead { transition: opacity 1s ease 0.45s, filter 1.1s ease 0.45s, transform 1.1s var(--ease-out) 0.45s; }
+
+/* Mouvement réduit */
+@media (prefers-reduced-motion: reduce) {
+  .js .expertise:not(.is-in) * { transition: none !important; }
+}
+
+/* ==========================================================
+   MOBILE : accordéon
+   ========================================================== */
+@media (max-width: 860px) {
+  .expertise { --fs2: calc((100vw - 2 * var(--gutter)) * 0.088); }
+  .expertise__inner { padding-top: clamp(64px, 10svh, 96px); padding-bottom: clamp(64px, 10svh, 96px); }
+  .xhead .t-line--2 { margin-left: 10%; }
+  .xhead__lead { margin: clamp(18px, 3svh, 28px) 0 0; width: auto; max-width: 30em; min-width: 0; }
+
+  .xlist { display: block; margin-top: clamp(32px, 5svh, 48px); }
+}

@@ -1,0 +1,133 @@
+/* ==========================================================
+   MODULE 6 — ILS M'ONT FAIT CONFIANCE (témoignages)
+   Titre sur deux lignes, compteur, grande photo en duotone avec
+   citation dans un bloc sombre, deux vignettes, flèches rondes.
+   Sans avis publié : état vide sobre, jamais de faux avis.
+   ========================================================== */
+
+.clients {
+  --fs2: clamp(2rem, calc((min(100vw, 1560px) - 2 * var(--gutter)) * 0.056), 5rem);
+  position: relative;
+  background: var(--paper);
+  overflow: hidden;
+}
+.clients__inner {
+  max-width: 1560px;
+  margin-inline: auto;
+  padding: clamp(84px, 14svh, 150px) var(--gutter) clamp(84px, 14svh, 150px);
+}
+
+/* ---------- En-tête ---------- */
+.chead { position: relative; }
+.chead .sec-title { display: block; }
+.chead .t-line { display: flex; white-space: nowrap; }
+.chead .t-line--2 { margin-left: 33.4%; }
+
+.chead__side {
+  margin: calc(var(--fs2) * -0.94 + clamp(14px, 2.4svh, 26px)) 0 0;
+  width: 28%;
+  min-width: 15em;
+  max-width: 26em;
+}
+.ccount[hidden] { display: none; }
+
+.chead__lead { margin: 14px 0 0; max-width: none; }
+.cgrid[hidden] { display: none; }
+.cquote__more[hidden] { display: none; }
+.cquote__reply[hidden] { display: none; }
+.cthumb {
+  position: relative;
+  display: block;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  background: var(--paper-3);
+  -webkit-tap-highlight-color: transparent;
+}
+.cthumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.9s var(--ease-out), filter 0.5s ease;
+  filter: grayscale(0.15);
+}
+.cthumb::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: transform 0.6s var(--ease-out);
+}
+.cthumb:hover img { transform: scale(1.06); filter: none; }
+.cthumb:hover::after { transform: scaleX(1); }
+.cthumb.is-entering { animation: thumb-in 0.8s var(--ease-out) both; }
+@keyframes thumb-in { from { opacity: 0; transform: translate3d(0, 14px, 0); } to { opacity: 1; transform: none; } }
+
+/* ---------- État vide ---------- */
+.cempty {
+  position: relative;
+  margin-top: clamp(44px, 8svh, 90px);
+  max-width: 46rem;
+  padding: clamp(30px, 4vw, 56px);
+  border: 1px solid rgba(42, 46, 53, 0.12);
+}
+.cempty[hidden] { display: none; }
+.cempty i { position: absolute; width: 9px; height: 9px; background: #c9c6c0; border-radius: 1.5px; }
+.cempty i:nth-of-type(1) { top: -5px; left: -5px; }
+.cempty i:nth-of-type(2) { top: -5px; right: -5px; }
+.cempty i:nth-of-type(3) { bottom: -5px; left: -5px; }
+.cempty i:nth-of-type(4) { bottom: -5px; right: -5px; }
+.cempty__title {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2vw, 1.9rem);
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+.cempty__text { margin-top: 14px; font-size: 0.95rem; color: var(--ink-soft); }
+
+/* ==========================================================
+   ENTRÉE
+   ========================================================== */
+.js .clients:not(.is-in) .t-text { transform: translate3d(0, 112%, 0) rotate(4deg); }
+.js .clients:not(.is-in) .chead__lead { opacity: 0; filter: blur(9px); transform: translateY(10px); }
+.js .clients:not(.is-in) .ccount,
+.js .clients:not(.is-in) .cthumbs,
+.js .clients:not(.is-in) .carrows,
+.js .clients:not(.is-in) .cempty { opacity: 0; }
+.js .clients:not(.is-in) .cquote { transform: translate3d(0, 101%, 0); }
+.js .clients:not(.is-in) .cmedia .pslot__layer {
+  -webkit-mask-image: var(--rough);
+  mask-image: var(--rough);
+  -webkit-mask-size: 100% 300%;
+  mask-size: 100% 300%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0%;
+  mask-position: 0 0%;
+}
+.clients.is-in .t-text { transition: transform 1.25s var(--ease-out); }
+.clients.is-in .t-line--2 .t-text { transition-delay: 0.14s; }
+.clients.is-in .chead__lead { transition: opacity 1s ease 0.45s, filter 1.1s ease 0.45s, transform 1.1s var(--ease-out) 0.45s; }
+.clients.is-in .cempty { transition: opacity 0.9s ease 0.9s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .js .clients:not(.is-in) * { transition: none !important; }
+  .cthumb.is-entering { animation: none; }
+}
+
+/* ==========================================================
+   MOBILE
+   ========================================================== */
+@media (max-width: 860px) {
+  .clients { --fs2: calc((100vw - 2 * var(--gutter)) * 0.092); }
+  .clients__inner { padding-top: clamp(64px, 10svh, 96px); padding-bottom: clamp(64px, 10svh, 96px); }
+  .chead .t-line--2 { margin-left: 10%; }
+  .chead__side { margin-top: 20px; width: auto; max-width: 30em; min-width: 0; }
+  .chead__lead { margin-top: 12px; }
+  .cthumb { aspect-ratio: 1 / 1; }
+}

@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mohamed Lamine Touré — Développeur full-stack en Guinée</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;1,9..144,400&display=swap">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Mohamed Lamine Touré, développeur full-stack">
+  <meta property="og:description" content="Sites, applications web et identité visuelle.">
+  <meta name="description" content="Mohamed Lamine Touré, développeur full-stack en Guinée. Sites web, applications web et mobiles rapides, évolutives et élégantes.">
+  <meta name="theme-color" content="#f4f2ee">
+  <script>document.documentElement.classList.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('is-loading');</script>
+
+  <link rel="preload" href="assets/fonts/ArchivoBlack.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/fonts/Inter-Regular.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="assets/img/mohamed-hero.webp" as="image">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/hero.css">
+  <link rel="stylesheet" href="css/menu.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/expertise.css">
+  <link rel="stylesheet" href="css/experience.css">
+  <link rel="stylesheet" href="css/testimonials.css">
+  <link rel="stylesheet" href="css/open.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <link rel="stylesheet" href="css/showcase.css">
+  <link rel="stylesheet" href="css/detail.css">
+  <link rel="stylesheet" href="css/expertise-v2.css">
+  <link rel="stylesheet" href="css/reviews.css">
+</head>
+<body>
+
+  <!-- Écran de chargement -->
+  <div class="preloader" data-preloader aria-hidden="true">
+    <div class="preloader__cols preloader__cols--accent"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="preloader__cols"><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="preloader__meta preloader__meta--tl"><span data-edit="t1">Portfolio</span><span data-edit="t2">&copy; 2026</span></div>
+    <div class="preloader__meta preloader__meta--tr"><span data-edit="t3">Guinée</span><span data-edit="t4">Full-stack</span></div>
+
+    <div class="preloader__center">
+      <div class="preloader__logo">
+        <svg viewBox="0 0 100 100"><path pathLength="1" d="M15 76 C20 56 26 38 32 27 C36 20 41 22 41 31 C41 43 37 57 40 61 C45 57 50 45 55 36 C59 29 65 29 65 38 C65 48 61 59 63 63 C69 59 77 47 82 37 C86 49 84 65 80 75 C86 73 92 69 97 64"/></svg>
+      </div>
+      <p class="preloader__name" data-pname>Mohamed Lamine Touré</p>
+      <p class="preloader__role"><span data-edit="t5">Développeur full-stack</span></p>
+    </div>
+    <div class="preloader__bar"><i data-pbar></i></div>
+  </div>
+
+
+  <!-- Filtre duotone : transforme la photo aux couleurs du site -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <filter id="duo" color-interpolation-filters="sRGB">
+      <feColorMatrix type="matrix" values="0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0.2126 0.7152 0.0722 0 0  0 0 0 1 0"/>
+      <feComponentTransfer>
+        <feFuncR type="gamma" amplitude="1" exponent="0.72" offset="0"/>
+        <feFuncG type="gamma" amplitude="1" exponent="0.72" offset="0"/>
+        <feFuncB type="gamma" amplitude="1" exponent="0.72" offset="0"/>
+      </feComponentTransfer>
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.16 0.66 1"/>
+        <feFuncG type="table" tableValues="0.03 0.20 0.90"/>
+        <feFuncB type="table" tableValues="0.07 0.29 0.89"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
+  <!-- ============ MODULE 2 : MENU ============ -->
+  <nav class="menu" data-menu aria-label="Navigation principale">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-panel" aria-label="Ouvrir le menu">
+      <span class="menu-toggle__bg"></span>
+      <span class="menu-toggle__line"></span>
+      <span class="menu-toggle__line"></span>
+    </button>
+
+    <div class="menu__panel" id="menu-panel" inert>
+      <ul class="menu__list">
+        <li class="menu__pill" aria-hidden="true">
+          <span class="menu__badge">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17L17 7M9 7h8v8"/></svg>
+          </span>
+        </li>
+        <li><a class="menu__link" href="#apropos" data-target="apropos"><span data-edit="t6">À propos</span></a></li>
+        <li><a class="menu__link" href="#projets" data-target="projets"><span data-edit="t7">Projets</span></a></li>
+        <li><a class="menu__link" href="#services" data-target="services"><span data-edit="t8">Services</span></a></li>
+        <li><a class="menu__link" href="#contact" data-target="contact"><span data-edit="t9">Contact</span></a></li>
+      </ul>
+      <div class="menu__foot">
+        <a class="menu__mail" href="mailto:contact@exemple.com" data-menu-mail>contact@exemple.com</a>
+        <p class="menu__social" data-menu-socials></p>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Barre de progression de lecture -->
+  <div class="progress" aria-hidden="true"><i></i></div>
+
+  <!-- Anneau de survol (ordinateur uniquement) -->
+  <div class="cursor-ring" aria-hidden="true"></div>
+
+  <main>
+    <!-- ============ MODULE 1 : HERO ============ -->
+    <section class="hero" id="accueil" data-hero>
+
+      <div class="hero__bg" aria-hidden="true">
+        <div class="hero__sq hero__sq--a"></div>
+        <div class="hero__sq hero__sq--b"></div>
+        <svg class="hero__stroke" viewBox="0 0 1000 800" preserveAspectRatio="xMaxYMid slice">
+          <path pathLength="1" stroke-width="128" d="M800 -40 C 745 170 690 330 620 520"/>
+          <path pathLength="1" stroke-width="150" d="M650 560 C 770 450 880 360 940 290 C 985 235 1010 170 1030 90"/>
+        </svg>
+      </div>
+
+      <div class="hero__inner">
+        <h1 class="hero__title">
+          <span class="sr-only" data-edit="t10">Mohamed Lamine Touré</span>
+
+          <span class="t-line t-line--1" aria-hidden="true">
+            <span class="t-mask"><span class="t-text" data-edit="t11">Mohamed</span></span>
+            <span class="logo">
+              <svg viewBox="0 0 100 100">
+                <path pathLength="1" stroke-width="8.5" d="M15 76 C20 56 26 38 32 27 C36 20 41 22 41 31 C41 43 37 57 40 61 C45 57 50 45 55 36 C59 29 65 29 65 38 C65 48 61 59 63 63 C69 59 77 47 82 37 C86 49 84 65 80 75 C86 73 92 69 97 64"/>
+              </svg>
+            </span>
+          </span>
+
+          <span class="t-line t-line--2" aria-hidden="true">
+            <span class="t-mask"><span class="t-text" data-edit="t12">Lamine Touré</span></span>
+          </span>
+        </h1>
+
+        <span class="hero__menu-anchor" data-menu-anchor aria-hidden="true"></span>
+
+        <div class="hero__copy">
+          <p class="hero__lead" data-edit="t13">
+            Développeur full-stack en Guinée. Je transforme des problèmes complexes en solutions simples, rapides et élégantes, pour le web comme pour le mobile.
+          </p>
+          <a class="btn" href="#contact">
+            <span class="btn__label">
+              <span data-edit="t14">Me contacter</span>
+              <span aria-hidden="true" data-edit="t14">Me contacter</span>
+            </span>
+          </a>
+        </div>
+
+        <div class="hero__code" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+          <p class="code__file" data-edit="t15">dev.js</p>
+          <pre class="code" data-code></pre>
+        </div>
+      </div>
+
+      <figure class="hero__photo" data-photo>
+        <div class="photo__ink"></div>
+        <div class="photo__img">
+          <img data-img="hero" src="assets/img/mohamed-hero.webp" width="600" height="708" alt="Portrait de Mohamed Lamine Touré en costume gris" decoding="async">
+        </div>
+      </figure>
+    </section>
+
+    <!-- ============ BANDEAU DÉFILANT ============ -->
+    <section class="marquee" aria-hidden="true" data-marquee-wrap>
+      <div class="marquee__row" data-marquee="-1"><div class="marquee__track"></div></div>
+    </section>
+
+    <!-- ============ MODULE 3 : PROJETS EN VEDETTE ============ -->
+    <section class="projects" id="projets" data-projects aria-labelledby="projets-title">
+      <div class="projects__inner">
+
+        <h2 class="sec-title" id="projets-title">
+          <span class="t-mask"><span class="t-text" data-edit="t16">Mes projets</span></span>
+        </h2>
+
+        <p class="sec-lead" data-edit="t17">
+          Je transforme des idées en sites et applications dynamiques, pensés pour les utilisateurs et conçus pour livrer des résultats.
+        </p>
+
+        <div class="cases" data-cases></div>
+      </div>
+    </section>
+
+    <!-- ============ MODULE 4 : MES EXPERTISES ============ -->
+    <section class="expertise" id="services" data-expertise aria-labelledby="expertise-title">
+      <div class="expertise__inner">
+
+        <header class="xhead">
+          <h2 class="sec-title" id="expertise-title">
+            <span class="t-line t-line--1"><span class="t-mask"><span class="t-text" data-edit="t18">Mes expertises</span></span></span>
+            <span class="t-line t-line--2"><span class="t-mask"><span class="t-text" data-edit="t19">numériques</span></span></span>
+          </h2>
+          <p class="sec-lead xhead__lead" data-edit="t20">
+            Du développement à l'identité visuelle, trois domaines complémentaires pour concevoir des produits numériques cohérents, de l'idée à la mise en ligne.
+          </p>
+        </header>
+
+        <div class="xlist" data-xlist></div>
+      </div>
+    </section>
+
+    <!-- ============ MODULE 5 : MON EXPÉRIENCE ============ -->
+    <section class="experience" id="apropos" data-experience aria-labelledby="exp-title">
+      <div class="experience__inner">
+
+        <h2 class="sec-title exp-title" id="exp-title">
+          <span class="t-mask"><span class="t-text" data-exp="heading">Mon expérience</span></span>
+        </h2>
+
+        <div class="exp-left">
+          <p class="exp-lead" data-exp="intro"></p>
+          <div class="exp-roles" data-exp-roles></div>
+        </div>
+
+        <div class="exp-right">
+          <div class="exp-counter" data-exp-counter role="img">
+            <i></i><i></i><i></i><i></i>
+            <p class="exp-counter__value" aria-hidden="true"><span class="exp-num" data-exp-num>0</span><span class="exp-plus" data-exp-plus>+</span></p>
+            <p class="exp-counter__label" data-exp-label aria-hidden="true">ans</p>
+          </div>
+        </div>
+      </div>
+
+      <figure class="exp-photo" data-exp-photo hidden>
+        <div class="photo__ink"></div>
+        <div class="photo__img"><img alt="" decoding="async"></div>
+      </figure>
+    </section>
+
+    <!-- ============ MODULE 6 : ILS M'ONT FAIT CONFIANCE ============ -->
+    <section class="clients" id="temoignages" data-clients aria-labelledby="clients-title">
+      <div class="clients__inner">
+
+        <header class="chead">
+          <h2 class="sec-title" id="clients-title">
+            <span class="t-line t-line--1"><span class="t-mask"><span class="t-text" data-edit="t21">Ils m'ont</span></span></span>
+            <span class="t-line t-line--2"><span class="t-mask"><span class="t-text" data-edit="t22">fait confiance</span></span></span>
+          </h2>
+          <div class="chead__side">
+            <p class="sec-lead chead__lead" data-edit="t23">
+              Les retours de clients et de partenaires avec qui j'ai collaboré, sur des sites, des applications et des projets sur mesure.
+            </p>
+          </div>
+        </header>
+
+        <div class="cempty" data-cempty hidden>
+          <i></i><i></i><i></i><i></i>
+          <p class="cempty__title" data-edit="t24">Les avis de mes clients seront publiés ici.</p>
+          <p class="cempty__text" data-edit="t25">Chaque témoignage est lu et validé avant d'apparaître sur cette page.</p>
+        </div>
+
+        <div class="reviews" data-reviews></div>
+        <div class="rnav" data-rnav></div>
+        <div class="ractions"><button class="btn" type="button" data-rwrite>Laisser un avis</button><button class="rmore" type="button" data-rmore hidden>Voir tous les avis</button></div>
+
+        <p class="sr-only" data-clive aria-live="polite"></p>
+      </div>
+    </section>
+
+    <!-- ============ MODULE 7 : OUVERT AUX MISSIONS FREELANCE ============ -->
+    <section class="open" id="missions" data-open aria-labelledby="open-title">
+      <div class="open__inner">
+        <h2 class="open__title" id="open-title">
+          <span class="t-line"><span class="t-mask"><span class="t-text" data-open="titleTop">Ouvert aux</span></span></span>
+          <span class="t-line"><span class="t-mask"><span class="t-text" data-open="titleBottom">missions freelance</span></span></span>
+        </h2>
+        <p class="open__lead" data-open="lead"></p>
+        <nav class="open__nav" aria-label="Mes réseaux">
+          <ul class="open__list" data-open-list></ul>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ============ MODULE 8 : PARLONS-EN (contact + pied de page) ============ -->
+    <section class="talk" id="contact" data-talk aria-labelledby="talk-title">
+      <div class="talk__bg" aria-hidden="true">
+        <svg class="talk__stroke" viewBox="0 0 1000 800" preserveAspectRatio="xMidYMax slice">
+          <path pathLength="1" stroke-width="150" d="M120 900 C 190 640 260 420 330 250 C 380 130 440 120 470 230 C 500 340 450 520 520 540 C 590 560 650 380 720 220 C 760 130 820 120 860 230"/>
+        </svg>
+      </div>
+
+      <div class="talk__inner">
+        <div class="talk__intro">
+          <div class="talk__heading">
+            <h2 class="talk__title" id="talk-title"><span class="t-mask"><span class="t-text" data-edit="t26">Parlons-en</span></span></h2>
+          </div>
+          <span class="talk__rule" aria-hidden="true"></span>
+          <p class="talk__lead" data-talk="intro"></p>
+          <a class="talk__mail" href="mailto:" data-talk-mail></a>
+        </div>
+
+        <div class="talk__formwrap">
+          <form class="tform" data-tform novalidate>
+            <div class="tform__progress" aria-hidden="true"><i data-progress></i></div>
+            <div class="tform__row">
+              <div class="field">
+                <input id="nom" name="name" type="text" placeholder=" " autocomplete="name" maxlength="120" required aria-describedby="e-name">
+                <label for="nom" data-edit="t27">Nom complet</label><span class="field__line"></span>
+                <p class="field__err" id="e-name" data-err="name"></p>
+              </div>
+              <div class="field">
+                <input id="email" name="email" type="email" placeholder=" " autocomplete="email" maxlength="254" required aria-describedby="e-email">
+                <label for="email" data-edit="t28">Adresse e-mail</label><span class="field__line"></span>
+                <p class="field__err" id="e-email" data-err="email"></p>
+              </div>
+            </div>
+
+            <div class="field field--area">
+              <textarea id="message" name="message" rows="5" placeholder=" " maxlength="1500" required aria-describedby="e-message c-message"></textarea>
+              <label for="message" data-edit="t29">Votre message</label><span class="field__line"></span>
+              <p class="field__err" id="e-message" data-err="message"></p>
+              <p class="field__count" id="c-message" data-count><span data-count-n>0</span> / 1500</p>
+            </div>
+
+            <input class="hp" type="text" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+            <div class="tform__foot">
+              <button class="btn tform__submit" type="submit">
+                <span class="btn__label"><span data-edit="t30">Envoyer le message</span><span aria-hidden="true" data-edit="t30">Envoyer le message</span></span>
+                <span class="tform__dots" aria-hidden="true"><i></i><i></i><i></i></span>
+              </button>
+              <p class="tform__status" role="status" aria-live="polite" data-status></p>
+            </div>
+          </form>
+
+          <div class="tdone" data-tdone hidden tabindex="-1">
+            <div class="tdone__mark" aria-hidden="true">
+              <span class="tdone__halo"></span>
+              <svg class="tdone__check" viewBox="0 0 64 64" focusable="false">
+                <circle class="tdone__disc" cx="32" cy="32" r="30"/>
+                <circle class="tdone__ring" cx="32" cy="32" r="30" pathLength="1"/>
+                <path class="tdone__tick" d="M20.5 32.5l8 8 15-17" pathLength="1"/>
+              </svg>
+            </div>
+            <h3 class="tdone__title"><span class="tdone__mask"><span data-tdone-title>Message envoyé</span></span></h3>
+            <p class="tdone__text" data-tdone-text>Merci ! Je vous réponds dans les meilleurs délais.</p>
+            <button class="tdone__again" type="button" data-again>Envoyer un autre message</button>
+          </div>
+        </div>
+      </div>
+
+      <footer class="talk__foot">
+        <p class="talk__copy">&copy; <span data-year>2026</span> Mohamed Lamine Touré. Tous droits réservés.</p>
+        <a class="talk__logo" href="#accueil" data-magnetic aria-label="Retour en haut de page">
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path pathLength="1" d="M15 76 C20 56 26 38 32 27 C36 20 41 22 41 31 C41 43 37 57 40 61 C45 57 50 45 55 36 C59 29 65 29 65 38 C65 48 61 59 63 63 C69 59 77 47 82 37 C86 49 84 65 80 75 C86 73 92 69 97 64"/></svg>
+        </a>
+      </footer>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/tech-icons.js"></script>
+  <script src="js/preloader.js"></script>
+  <script src="js/boot.js"></script>
+  <script src="js/track.js"></script>
+</body>
+</html>

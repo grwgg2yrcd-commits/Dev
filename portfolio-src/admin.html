@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>MLT Admin</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="css/detail.css"><link rel="stylesheet" href="css/admin.css"></head><body>
+<form id="login"><h1>MLT Admin</h1><label>E-mail<input name="email" type="email" autocomplete="username" required></label><label>Mot de passe<input name="password" type="password" autocomplete="current-password" required></label><button class="main">Se connecter</button></form>
+<div id="app" hidden><nav id="tabs" aria-label="Administration"></nav><main><header><h1 id="title"></h1><button type="button" id="new" class="main">+ Ajouter</button></header><div id="tools"></div><form id="edit"></form><div id="list"></div></main></div>
+<p id="status" role="status"></p>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script><script src="js/detail.js"></script><script src="js/data.js"></script><script src="js/admin-content.js"></script><script src="js/admin-stats.js"></script><script src="js/admin-media.js"></script><script src="js/admin.js"></script></body></html>

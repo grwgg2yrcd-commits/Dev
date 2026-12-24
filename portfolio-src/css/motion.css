@@ -1,0 +1,221 @@
+/* ==========================================================
+   MOTION DESIGN GLOBAL
+   écran de chargement, titres lettre par lettre, bandeau défilant,
+   aimants sur les boutons, parallaxe douce.
+   ========================================================== */
+
+/* ---------- Écran de chargement ----------
+   1. entrée : signature tracée, nom lettre par lettre, compteur
+   2. sortie : le contenu remonte, puis deux rideaux en colonnes
+      (anthracite puis bordeaux) se relèvent en cascade sur le hero */
+html.is-loading, html.is-loading body { overflow: hidden; }
+
+.preloader {
+  --pe: cubic-bezier(0.76, 0, 0.24, 1);
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  display: grid;
+  place-items: center;
+  color: var(--paper);
+  pointer-events: none;
+}
+html.is-loading .preloader { pointer-events: auto; }
+
+/* rideaux en colonnes */
+.preloader__cols { position: absolute; inset: 0; display: flex; }
+.preloader__cols i {
+  flex: 1 1 0;
+  margin-right: -1px;              /* aucune ligne visible entre les colonnes */
+  background: var(--ink-deep);
+  will-change: transform;
+}
+.preloader__cols--accent i { background: var(--accent); }
+.preloader.is-out .preloader__cols i { transform: translate3d(0, -101%, 0); transition: transform 1s var(--pe) calc(var(--i) * 0.065s); }
+.preloader.is-out .preloader__cols--accent i { transition-delay: calc(0.14s + var(--i) * 0.065s); }
+.preloader__cols i:nth-child(1) { --i: 0; }
+.preloader__cols i:nth-child(2) { --i: 1; }
+.preloader__cols i:nth-child(3) { --i: 2; }
+.preloader__cols i:nth-child(4) { --i: 3; }
+.preloader__cols i:nth-child(5) { --i: 4; }
+
+/* repères dans les coins */
+.preloader__meta {
+  position: absolute;
+  top: clamp(20px, 3.4vw, 40px);
+  display: flex;
+  gap: 18px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: rgba(244, 242, 238, 0.5);
+  overflow: hidden;
+}
+.preloader__meta--tl { left: var(--gutter); }
+.preloader__meta--tr { right: var(--gutter); }
+.preloader__meta span { display: block; transform: translate3d(0, 110%, 0); }
+.preloader.is-on .preloader__meta span { transform: none; transition: transform 0.9s var(--ease-out) 0.25s; }
+.preloader.is-on .preloader__meta span + span { transition-delay: 0.35s; }
+
+/* centre */
+.preloader__center { position: relative; display: grid; justify-items: center; text-align: center; }
+.preloader__logo { width: clamp(84px, 9vw, 120px); aspect-ratio: 1; }
+.preloader__logo svg { width: 100%; height: 100%; overflow: visible; fill: none; stroke: #fff; stroke-width: 7; stroke-linecap: round; stroke-linejoin: round; }
+.preloader__logo path { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.5s var(--pe) 0.2s forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+.preloader__name {
+  margin-top: 30px;
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2.2vw, 1.8rem);
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+.preloader__name .pw { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.06em; }
+.preloader__name .pc { display: inline-block; transform: translate3d(0, 115%, 0); }
+.preloader.is-on .preloader__name .pc { transform: none; transition: transform 0.9s var(--ease-out) calc(0.55s + var(--c) * 0.028s); }
+.preloader__role { margin-top: 10px; overflow: hidden; font-size: 0.76rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(244, 242, 238, 0.55); }
+.preloader__role span { display: block; transform: translate3d(0, 110%, 0); }
+.preloader.is-on .preloader__role span { transform: none; transition: transform 0.9s var(--ease-out) 1.05s; }
+
+/* compteur */
+.preloader__count {
+  position: absolute;
+  left: var(--gutter);
+  bottom: clamp(22px, 3.6vw, 44px);
+  display: flex;
+  align-items: flex-start;
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: clamp(3.4rem, 10vw, 9rem);
+  line-height: 0.86;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
+}
+.preloader__count-in { display: flex; align-items: flex-start; transform: translate3d(0, 105%, 0); }
+.preloader__pct { font-size: 0.34em; margin-left: 0.12em; line-height: 1.2; color: var(--accent-glow); }
+.preloader.is-on .preloader__count-in { transform: none; transition: transform 0.9s var(--ease-out) 0.15s; }
+
+.preloader__bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(255, 255, 255, 0.08);
+}
+.preloader__bar i { display: block; height: 100%; background: var(--accent-glow); transform-origin: 0 50%; transform: scaleX(var(--p, 0)); }
+
+@media (max-width: 600px) { .preloader__meta span + span { display: none; } }
+
+/* sortie du contenu, juste avant les rideaux */
+.preloader.is-leaving .preloader__logo { transform: translate3d(0, -30px, 0) scale(0.9); opacity: 0; transition: transform 0.7s var(--pe), opacity 0.5s ease 0.1s; }
+.preloader.is-on.is-leaving .preloader__name .pc { transform: translate3d(0, -115%, 0); transition: transform 0.6s var(--pe) calc(var(--c) * 0.012s); }
+.preloader.is-on.is-leaving .preloader__role span,
+.preloader.is-on.is-leaving .preloader__meta span { transform: translate3d(0, -110%, 0); transition: transform 0.6s var(--pe); }
+.preloader.is-on.is-leaving .preloader__count-in { transform: translate3d(0, 105%, 0); transition: transform 0.6s var(--pe); }
+.preloader.is-leaving .preloader__bar { opacity: 0; transition: opacity 0.4s ease; }
+
+/* ---------- Titres lettre par lettre ---------- */
+.t-text.is-split { transform: none !important; transition: none !important; }
+.js .t-text.is-split .ch {
+  display: inline-block;
+  opacity: 0;
+  filter: blur(5px);
+  transform: translate3d(0, 118%, 0) rotate(9deg);
+  transform-origin: 0 100%;
+  will-change: transform;
+}
+.js .is-in .t-text.is-split .ch {
+  opacity: 1;
+  filter: blur(0);
+  transform: none;
+  transition: transform 1.3s var(--ease-out) calc(var(--base, 0s) + var(--c) * 0.034s),
+              opacity 0.7s ease calc(var(--base, 0s) + var(--c) * 0.034s),
+              filter 0.9s ease calc(var(--base, 0s) + var(--c) * 0.034s);
+}
+
+/* ---------- Paragraphes ligne par ligne ---------- */
+.is-lines { opacity: 1 !important; filter: none !important; transform: none !important; transition: none !important; }
+.is-lines .ln { display: block; overflow: hidden; padding-bottom: 0.2em; margin-bottom: -0.2em; }
+.js .is-lines .ln__in { display: block; opacity: 0; transform: translate3d(0, 108%, 0); }
+.js .is-in .is-lines .ln__in {
+  opacity: 1;
+  transform: none;
+  transition: transform 1.2s var(--ease-out) calc(var(--ld, 0s) + var(--i) * 0.11s),
+              opacity 0.9s ease calc(var(--ld, 0s) + var(--i) * 0.11s);
+}
+.js .is-lines.lines-ready .ln__in { opacity: 1; transform: none; transition: none; }
+
+/* ---------- Lignes de titre : léger déplacement horizontal au défilement ---------- */
+.sec-title .t-line, .open__title .t-line { translate: var(--px, 0px) 0; }
+.t-text .w { display: inline-block; white-space: nowrap; }
+
+/* ---------- Bandeau des langages : icônes seules, fond transparent ---------- */
+.marquee {
+  position: relative;
+  z-index: 3;
+  overflow: hidden;
+  padding: clamp(22px, 2.6vw, 38px) 0;
+  background: transparent;
+  color: var(--ink);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 12%, #000 88%, transparent 100%);
+}
+.marquee__row { overflow: hidden; cursor: default; padding: 8px 0; }
+.marquee__track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  backface-visibility: hidden;
+}
+.lang {
+  display: grid;
+  place-items: center;
+  flex: none;
+  padding: 0 clamp(26px, 3.4vw, 54px);
+  color: var(--ink);
+  opacity: 0.55;
+  transition: opacity 0.5s var(--ease-out), color 0.5s var(--ease-out);
+}
+.lang__ico {
+  display: block;
+  width: clamp(30px, 2.6vw, 42px);
+  height: clamp(30px, 2.6vw, 42px);
+  fill: currentColor;
+  transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.marquee__row:hover .lang { opacity: 0.25; }
+.marquee__row:hover .lang:hover { opacity: 1; color: var(--accent); }
+.js .marquee.is-in .lang:hover .lang__ico, .lang:hover .lang__ico { transform: translateY(-4px) scale(1.14); }
+
+/* apparition : les icônes montent une à une quand le bandeau entre à l'écran */
+.js .marquee .lang__ico { opacity: 0; transform: translateY(18px) scale(0.85); }
+.js .marquee.is-in .lang__ico {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.9s ease calc(var(--k, 0) * 0.05s), transform 1.1s var(--ease-out) calc(var(--k, 0) * 0.05s);
+}
+.js .marquee.is-ready .lang__ico { transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+/* ---------- Aimants ---------- */
+.mag-on { transition: translate 0.18s linear; }
+.mag-off { transition: translate 0.9s cubic-bezier(0.34, 1.56, 0.64, 1); }
+
+@media (prefers-reduced-motion: reduce) {
+  .preloader { display: none; }
+  .js .marquee .lang__ico { opacity: 1; transform: none; }
+  .js .t-text.is-split .ch { transform: none; }
+}
+
+/* Mobile : pas de parallaxe sur les photos, elles restent dans leur cadre */
+@media (max-width: 860px){.hero__photo{translate:-50% 0!important}.exp-photo{--py:0px!important}}
+/* Entrée plus courte, lisible avant le départ */
+.preloader__logo path{animation:introsign .9s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes introsign{to{stroke-dashoffset:0}}
+.preloader.is-on .preloader__name .pc{transition:transform .6s var(--ease-out) calc(.15s + var(--c)*.02s)}
+.preloader.is-on .preloader__role span{transition:transform .6s var(--ease-out) .55s}

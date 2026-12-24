@@ -1,0 +1,244 @@
+/* ==========================================================
+   MODULE 2 — MENU
+   Bouton rond qui suit la page, panneau sombre qui s'ouvre
+   depuis le bouton, pastille qui glisse entre les liens.
+   ========================================================== */
+
+.menu {
+  position: fixed;
+  top: 0;
+  right: 0;
+  z-index: 60;
+  width: 44px;
+  height: 44px;
+  will-change: transform;
+}
+
+/* ---------- Bouton ---------- */
+.menu-toggle {
+  position: relative;
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  -webkit-tap-highlight-color: transparent;
+}
+.menu-toggle__bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--ink-deep);
+  box-shadow: 0 10px 26px rgba(20, 22, 28, 0.3);
+  opacity: 0;
+  transform: scale(0.55);
+  transition: opacity 0.45s ease, transform 0.6s var(--ease-out);
+}
+.menu.has-bg .menu-toggle__bg {
+  opacity: 1;
+  transform: scale(1);
+}
+.menu-toggle:hover .menu-toggle__bg { transform: scale(1.07); }
+.menu:not(.has-bg) .menu-toggle:hover .menu-toggle__bg { transform: scale(0.55); }
+
+.menu-toggle__line {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 24px;
+  height: 2.5px;
+  margin: -1.25px 0 0 -12px;
+  border-radius: 2px;
+  background: var(--accent);
+  transition: transform 0.6s var(--ease-out), width 0.5s var(--ease-out), background-color 0.4s ease;
+}
+.menu-toggle__line:nth-of-type(2) { transform: translateY(-4.5px); }
+.menu-toggle__line:nth-of-type(3) { transform: translateY(4.5px); }
+.menu.has-bg .menu-toggle__line { background: var(--accent-glow); }
+
+.menu-toggle:hover .menu-toggle__line:nth-of-type(2) { transform: translateY(-6px); }
+.menu-toggle:hover .menu-toggle__line:nth-of-type(3) { transform: translateY(6px); width: 17px; margin-left: -5px; }
+
+/* Croix quand le menu est ouvert */
+.menu.is-open .menu-toggle__line { width: 22px; margin-left: -11px; }
+.menu.is-open .menu-toggle__line:nth-of-type(2) { transform: rotate(45deg); }
+.menu.is-open .menu-toggle__line:nth-of-type(3) { transform: rotate(-45deg); }
+.menu.is-open .menu-toggle:hover .menu-toggle__line:nth-of-type(2) { transform: rotate(135deg); }
+.menu.is-open .menu-toggle:hover .menu-toggle__line:nth-of-type(3) { transform: rotate(45deg); width: 22px; margin-left: -11px; }
+
+/* Apparition du bouton après l'intro du hero */
+.js:not(.is-loaded) .menu { opacity: 0; }
+.is-loaded .menu { transition: opacity 0.8s ease 0.9s; }
+
+/* ---------- Panneau ---------- */
+.menu__panel {
+  position: absolute;
+  top: calc(100% + 9px);
+  right: 0;
+  width: min(360px, calc(100vw - 2 * var(--gutter)));
+  padding: 11px 11px 0;
+  border-radius: 22px;
+  background: var(--ink-deep);
+  color: var(--paper);
+  box-shadow: 0 34px 80px rgba(18, 20, 26, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  clip-path: inset(0 0 calc(100% - 44px) calc(100% - 44px) round 22px);
+  visibility: hidden;
+  pointer-events: none;
+  transition: clip-path 0.6s var(--ease-io), visibility 0s linear 0.6s;
+}
+.menu.is-open .menu__panel {
+  clip-path: inset(0 0 0 0 round 22px);
+  visibility: visible;
+  pointer-events: auto;
+  transition: clip-path 0.85s var(--ease-out), visibility 0s;
+}
+
+.menu__list {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* Pastille qui glisse entre les liens */
+.menu__pill {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58px;
+  border-radius: 14px;
+  background: var(--accent);
+  transform: translate3d(0, var(--pill-y, 0px), 0);
+  opacity: 0;
+  transition: transform 0.62s var(--ease-out), height 0.62s var(--ease-out), opacity 0.4s ease;
+  will-change: transform;
+}
+.menu.is-open .menu__pill { opacity: 1; transition-delay: 0s, 0s, 0.28s; }
+.menu__pill.no-anim { transition: none !important; }
+
+.menu__badge {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 0.5s var(--ease-out);
+}
+.menu__badge svg {
+  width: 14px;
+  height: 14px;
+  fill: none;
+  stroke: #0c0d10;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.5s var(--ease-out), opacity 0.3s ease;
+}
+/* Pendant le déplacement : le rond se réduit en petit point */
+.menu__pill.is-moving .menu__badge { transform: scale(0.3); }
+.menu__pill.is-moving .menu__badge svg { opacity: 0; transform: scale(0.2) rotate(-45deg); }
+
+.menu__link {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  height: 58px;
+  padding: 0 18px;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  letter-spacing: 0.012em;
+  text-transform: uppercase;
+  color: #fff;
+  outline-offset: -2px;
+}
+.menu__link span {
+  display: inline-block;
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  filter: blur(4px);
+  transition: opacity 0.3s ease, transform 0.35s ease, filter 0.35s ease;
+}
+.menu.is-open .menu__link span {
+  opacity: 1;
+  transform: none;
+  filter: none;
+  transition: opacity 0.7s ease, transform 0.9s var(--ease-out), filter 0.7s ease;
+}
+.menu.is-open li:nth-child(2) .menu__link span { transition-delay: 0.16s; }
+.menu.is-open li:nth-child(3) .menu__link span { transition-delay: 0.22s; }
+.menu.is-open li:nth-child(4) .menu__link span { transition-delay: 0.28s; }
+.menu.is-open li:nth-child(5) .menu__link span { transition-delay: 0.34s; }
+
+/* Pied du panneau */
+.menu__foot {
+  margin-top: 8px;
+  padding: 16px 16px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  opacity: 0;
+  transform: translate3d(0, 10px, 0);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+.menu.is-open .menu__foot {
+  opacity: 1;
+  transform: none;
+  transition: opacity 0.8s ease 0.42s, transform 0.9s var(--ease-out) 0.42s;
+}
+.menu__mail {
+  display: inline-block;
+  font-size: 0.95rem;
+  color: #8d9199;
+  transition: color 0.3s ease;
+}
+.menu__social {
+  display: flex;
+  gap: 16px;
+  margin-top: 12px;
+  font-size: 0.92rem;
+}
+.menu__social a {
+  color: #8d9199;
+  transition: color 0.3s ease;
+}
+.menu__mail:hover,
+.menu__social a:hover { color: #fff; }
+
+/* ---------- Anneau de survol ---------- */
+.cursor-ring {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 100;
+  width: 40px;
+  height: 40px;
+  margin: -20px 0 0 -20px;
+  border: 1.5px solid var(--accent);
+  border-radius: 50%;
+  opacity: 0;
+  scale: 0.35;
+  pointer-events: none;
+  transition: opacity 0.25s ease, scale 0.45s var(--ease-out), border-color 0.3s ease;
+}
+.cursor-ring.is-on { opacity: 0.85; scale: 1; }
+.cursor-ring.is-light { border-color: var(--accent-glow); }
+@media (hover: none), (pointer: coarse) {
+  .cursor-ring { display: none; }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .menu__panel { width: min(304px, calc(100vw - 32px)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu__panel,
+  .menu__pill,
+  .menu__link span,
+  .menu__foot { transition-duration: 0.01ms !important; transition-delay: 0s !important; }
+}
